@@ -24,7 +24,7 @@
     "release-it": "^21.1.2"
   },
   "dependencies": {
-    "@commitlint/cli": "^18.4.3",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^18.4.3"
   },
   "commitlint": {
