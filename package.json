@@ -1,6 +1,6 @@
 {
   "name": "@xaamin/fractal",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Tooling (husky, commitlint, release-it) for xaamin/fractal",
   "author": "Benjamín Martínez Mateos",
