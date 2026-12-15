@@ -6,7 +6,7 @@ use League\Fractal\TransformerAbstract;
 
 class UserTransformer extends TransformerAbstract
 {
-    protected $availableIncludes = ['posts', 'profile'];
+    protected array $availableIncludes = ['posts', 'profile'];
 
     public function transform(array $user)
     {

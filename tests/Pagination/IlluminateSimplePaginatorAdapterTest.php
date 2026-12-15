@@ -10,8 +10,8 @@ test('exposes paginator data', function () {
     $this->assertSame(3, $adapter->getCurrentPage());
     $this->assertSame(2, $adapter->getCount());
     $this->assertSame(2, $adapter->getPerPage());
-    $this->assertNull($adapter->getLastPage());
-    $this->assertNull($adapter->getTotal());
+    $this->assertSame(0, $adapter->getLastPage());
+    $this->assertSame(0, $adapter->getTotal());
     $this->assertSame('http://localhost/items?page=4', $adapter->getUrl(4));
     $this->assertSame($paginator, $adapter->getPaginator());
 });

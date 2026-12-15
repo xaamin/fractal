@@ -16,7 +16,7 @@ class ArraySerializer extends BaseArraySerializer
      *
      * @return array<int|string, mixed>
      */
-    public function collection($resourceKey, array $data)
+    public function collection(?string $resourceKey, array $data): array
     {
         return $resourceKey ? [ $resourceKey => $data ] : $data;
     }
@@ -29,7 +29,7 @@ class ArraySerializer extends BaseArraySerializer
      *
      * @return array<int|string, mixed>
      */
-    public function item($resourceKey, array $data)
+    public function item(?string $resourceKey, array $data): array
     {
         return $resourceKey ? [ $resourceKey => $data ] : $data;
     }
@@ -39,7 +39,7 @@ class ArraySerializer extends BaseArraySerializer
      *
      * @return array<mixed>|null
      */
-    public function null()
+    public function null(): ?array
     {
         return null;
     }
@@ -51,11 +51,10 @@ class ArraySerializer extends BaseArraySerializer
      *
      * @return array<int|string, mixed>
      */
-    public function paginator(PaginatorInterface $paginator)
+    public function paginator(PaginatorInterface $paginator): array
     {
         if ($paginator instanceof IlluminateSimplePaginatorAdapter) {
             $currentPage = (int) $paginator->getCurrentPage();
-            $lastPage = (int) $paginator->getLastPage();
 
             $pagination = [
                 'count' => (int) $paginator->getCount(),

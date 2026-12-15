@@ -12,6 +12,12 @@ return fractal($users, new UserTransformer())->including('posts')->toArray();
 composer require xaamin/fractal
 ```
 
+Since 2.3, `league/fractal` ^0.21 is required. It types the transformer properties: declare
+`protected array $availableIncludes` and `protected array $defaultIncludes` in your transformers.
+Use 2.2 or earlier with `league/fractal` 0.19.
+
+Version 3 requires `league/fractal` ^0.21, which types the transformer properties: declare `protected array $availableIncludes` and `protected array $defaultIncludes` in your transformers. Use version 2 for `league/fractal` 0.19.
+
 The service provider (`Xaamin\Fractal\Providers\FractalServiceProvider`) is registered through package auto-discovery. Optionally add a facade alias in `config/app.php`:
 
 ```php
@@ -64,7 +70,7 @@ use League\Fractal\TransformerAbstract;
 
 class UserTransformer extends TransformerAbstract
 {
-    protected $availableIncludes = ['posts'];
+    protected array $availableIncludes = ['posts'];
 
     public function transform(User $user)
     {

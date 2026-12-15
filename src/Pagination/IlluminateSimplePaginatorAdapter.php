@@ -31,29 +31,29 @@ class IlluminateSimplePaginatorAdapter implements PaginatorInterface
      *
      * @return int
      */
-    public function getCurrentPage()
+    public function getCurrentPage(): int
     {
         return $this->paginator->currentPage();
     }
 
     /**
-     * Get the last page.
+     * Get the last page. A simple paginator does not know it, so it is always 0.
      *
-     * @return int|null
+     * @return int
      */
-    public function getLastPage()
+    public function getLastPage(): int
     {
-        return null;
+        return 0;
     }
 
     /**
-     * Get the total.
+     * Get the total. A simple paginator does not know it, so it is always 0.
      *
-     * @return int|null
+     * @return int
      */
-    public function getTotal()
+    public function getTotal(): int
     {
-        return null;
+        return 0;
     }
 
     /**
@@ -61,7 +61,7 @@ class IlluminateSimplePaginatorAdapter implements PaginatorInterface
      *
      * @return int
      */
-    public function getCount()
+    public function getCount(): int
     {
         return $this->paginator->count();
     }
@@ -71,7 +71,7 @@ class IlluminateSimplePaginatorAdapter implements PaginatorInterface
      *
      * @return int
      */
-    public function getPerPage()
+    public function getPerPage(): int
     {
         return $this->paginator->perPage();
     }
@@ -83,7 +83,7 @@ class IlluminateSimplePaginatorAdapter implements PaginatorInterface
      *
      * @return string
      */
-    public function getUrl($page)
+    public function getUrl(int $page): string
     {
         return $this->paginator->url($page);
     }
